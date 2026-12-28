@@ -1,6 +1,6 @@
 # NAMICH Panel — Update & Release Package (GitHub)
 
-โฟลเดอร์นี้แยกเฉพาะไฟล์ **สคริปต์อัปเดต / ติดตั้ง / Release Manifest / เครื่องมือเตรียม Release / GitHub Actions** สำหรับนำขึ้น GitHub Repository โดยไม่ติดไฟล์รหัสฐานข้อมูลหรือไฟล์ ZIP ขนาดใหญ่ใน Git
+โฟลเดอร์นี้แยกเฉพาะไฟล์ **สคริปต์อัปเดต / ติดตั้ง / Release Manifest / เครื่องมือเตรียม Release / GitHub Actions** สำหรับนำขึ้น GitHub Repository **แบบไม่มีซอร์สโค้ด** (แจกเฉพาะไบนารี `namich-v*-linux-x86_64.tar.gz` ใน GitHub Release เพื่อล็อคซอร์สโค้ด Rust/React ไว้เป็นส่วนตัว)
 
 ## โครงสร้างไฟล์
 
