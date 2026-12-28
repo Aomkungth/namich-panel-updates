@@ -1,0 +1,11 @@
+# Do not commit large release archives directly to git — attach them to GitHub Releases instead
+*.zip
+*.tar.gz
+*.sig
+!*.sha256
+
+# Local temp & OS files
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
