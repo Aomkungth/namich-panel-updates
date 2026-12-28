@@ -1,0 +1,67 @@
+{
+  "schema": 2,
+  "product": "namich-panel",
+  "version": "21.0.0",
+  "currentVersion": "21.0.0",
+  "displayVersion": "21",
+  "channel": "stable",
+  "builtAt": "2026-12-28T09:35:19Z",
+  "changelog": [
+    "Stable NAMICH Panel 21.0.0 Full release (all server services managed natively in a single Rust binary)",
+    "Full provisioning across nginx, PHP-FPM, BIND DNS, DKIM, Postfix/Dovecot mail & spam filters, Pure-FTPd, cron and nftables firewall",
+    "Node.js, Python, Bun and Go apps run as systemd services with package resource limits, GitHub deploy and package installation",
+    "WordPress installer with automatic database setup, full/partial backups, scheduled retention and FTP/FTPS/Google Drive/S3 remote storage",
+    "Import from DirectAdmin, Plesk and cPanel; custom SSL certificates, TLS policy, system updates, disk and bandwidth tracking",
+    "Seamless automatic upgrade from v18 (Node.js) via install.sh and update.sh with full rollback backup (panel.env, sudoers, database and app files)",
+    "SHA-256 verified downloads, atomic update guard with automatic rollback on failed health check, and safe deletion archive in <data_dir>/removed"
+  ],
+  "changelogTh": [
+    "NAMICH Panel 21.0.0 Full เวอร์ชันเต็ม (เซิร์ฟเวอร์ Rust ไบนารีเดียว จัดการบริการโฮสติ้งครบวงจร)",
+    "จัดการบริการจริงครบ: nginx, PHP-FPM, BIND DNS, DKIM, Postfix/Dovecot อีเมลและตัวกรอง, Pure-FTPd, cron และไฟร์วอลล์ nftables",
+    "รันแอป Node.js, Python, Bun และ Go เป็นบริการ systemd จำกัด CPU/RAM ตามแพ็กเกจ ดึงโค้ด GitHub และติดตั้งแพ็กเกจได้จากหน้าเว็บ",
+    "ติดตั้ง WordPress พร้อมสร้างฐานข้อมูลอัตโนมัติ สำรอง/กู้คืนทั้งหมดหรือบางส่วน ตั้งเวลาและส่งเก็บ FTP/FTPS/Google Drive/S3",
+    "นำเข้าข้อมูลจาก DirectAdmin, Plesk และ cPanel อัปโหลด SSL เอง ตั้งค่า TLS อัปเดตแพ็กเกจระบบ และวัดพื้นที่/แบนด์วิดท์",
+    "อัปเกรดจาก v18 (Node.js) ผ่าน install.sh และ update.sh ได้ต่อเนื่องอัตโนมัติ พร้อมสำรอง panel.env, sudoers, ฐานข้อมูล และไฟล์แอปไว้ rollback ได้ครบ",
+    "ตรวจ SHA-256 ทุกไฟล์อัปเดต มีตัวเฝ้าระบบ rollback อัตโนมัติเมื่อบริการไม่พร้อมใช้งาน และเก็บไฟล์บัญชีที่ลบไว้อย่างปลอดภัยใน <data_dir>/removed"
+  ],
+  "pqc": {
+    "tlsKeyExchange": "X25519MLKEM768 (NIST FIPS 203)",
+    "releaseSignature": "Hybrid Ed25519 + ML-DSA-65 (NIST FIPS 204)"
+  },
+  "fullSource": {
+    "file": "namich-panel-v21.0.0-full.zip",
+    "url": "https://panel.namichx.com/download/namich-panel-v21.0.0-full.zip",
+    "sha256": "a2f4368d6873504a347e65197f870483c5f7a226ae7afffb5d9499c7dfec0a34",
+    "sizeBytes": 6920645
+  },
+  "artifacts": {
+    "linux-x86_64": {
+      "file": "namich-v21.0.0-linux-x86_64.tar.gz",
+      "url": "https://panel.namichx.com/download/namich-v21.0.0-linux-x86_64.tar.gz",
+      "sha256": "534f2f3d2371f3d965e28249b772e3290c0c247d0f4ca2c173d3eb14b8de35d7",
+      "sigHex": "",
+      "sizeBytes": 4929840,
+      "binaryBytes": 7404808
+    }
+  },
+  "downloads": [
+    {
+      "id": "full",
+      "kind": "full",
+      "badge": "V21 FULL",
+      "label": "NAMICH Panel 21 — Full Install",
+      "file": "namich-panel-v21.0.0-full.zip",
+      "summaryTh": "ชุดเต็มสำหรับติดตั้ง มีไบนารีพร้อมใช้ ซอร์สโค้ด หน้าเว็บ สคริปต์ และพอร์ทัลดาวน์โหลด",
+      "summaryEn": "Complete bundle: ready-to-run binary, source code, web UI, OS scripts and download portal."
+    },
+    {
+      "id": "linux-x86_64",
+      "kind": "binary",
+      "badge": "LINUX X86_64",
+      "label": "NAMICH Panel 21 — Linux x86_64",
+      "file": "namich-v21.0.0-linux-x86_64.tar.gz",
+      "summaryTh": "ไบนารีสำเร็จรูปสำหรับ Linux x86_64 ใช้โดย install.sh และ sudo namich update",
+      "summaryEn": "Ready-made Linux x86_64 build used by install.sh and by sudo namich update."
+    }
+  ]
+}
