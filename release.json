@@ -7,7 +7,7 @@
   "channel": "stable",
   "builtAt": "2026-12-28T09:35:19Z",
   "changelog": [
-    "Stable NAMICH Panel 21.0.0 Full release (all server services managed natively in a single Rust binary)",
+    "Stable NAMICH Panel 21.0.0 release (compiled Rust binary, no source code in public package)",
     "Full provisioning across nginx, PHP-FPM, BIND DNS, DKIM, Postfix/Dovecot mail & spam filters, Pure-FTPd, cron and nftables firewall",
     "Node.js, Python, Bun and Go apps run as systemd services with package resource limits, GitHub deploy and package installation",
     "WordPress installer with automatic database setup, full/partial backups, scheduled retention and FTP/FTPS/Google Drive/S3 remote storage",
@@ -16,7 +16,7 @@
     "SHA-256 verified downloads, atomic update guard with automatic rollback on failed health check, and safe deletion archive in <data_dir>/removed"
   ],
   "changelogTh": [
-    "NAMICH Panel 21.0.0 Full เวอร์ชันเต็ม (เซิร์ฟเวอร์ Rust ไบนารีเดียว จัดการบริการโฮสติ้งครบวงจร)",
+    "NAMICH Panel 21.0.0 เวอร์ชันเต็ม (ไบนารี Rust คอมไพล์แล้ว — ไม่แนบซอร์สโค้ดในไฟล์แจกสาธารณะ)",
     "จัดการบริการจริงครบ: nginx, PHP-FPM, BIND DNS, DKIM, Postfix/Dovecot อีเมลและตัวกรอง, Pure-FTPd, cron และไฟร์วอลล์ nftables",
     "รันแอป Node.js, Python, Bun และ Go เป็นบริการ systemd จำกัด CPU/RAM ตามแพ็กเกจ ดึงโค้ด GitHub และติดตั้งแพ็กเกจได้จากหน้าเว็บ",
     "ติดตั้ง WordPress พร้อมสร้างฐานข้อมูลอัตโนมัติ สำรอง/กู้คืนทั้งหมดหรือบางส่วน ตั้งเวลาและส่งเก็บ FTP/FTPS/Google Drive/S3",
@@ -27,12 +27,6 @@
   "pqc": {
     "tlsKeyExchange": "X25519MLKEM768 (NIST FIPS 203)",
     "releaseSignature": "Hybrid Ed25519 + ML-DSA-65 (NIST FIPS 204)"
-  },
-  "fullSource": {
-    "file": "namich-panel-v21.0.0-full.zip",
-    "url": "https://panel.namichx.com/download/namich-panel-v21.0.0-full.zip",
-    "sha256": "a2f4368d6873504a347e65197f870483c5f7a226ae7afffb5d9499c7dfec0a34",
-    "sizeBytes": 6920645
   },
   "artifacts": {
     "linux-x86_64": {
@@ -46,22 +40,13 @@
   },
   "downloads": [
     {
-      "id": "full",
-      "kind": "full",
-      "badge": "V21 FULL",
-      "label": "NAMICH Panel 21 — Full Install",
-      "file": "namich-panel-v21.0.0-full.zip",
-      "summaryTh": "ชุดเต็มสำหรับติดตั้ง มีไบนารีพร้อมใช้ ซอร์สโค้ด หน้าเว็บ สคริปต์ และพอร์ทัลดาวน์โหลด",
-      "summaryEn": "Complete bundle: ready-to-run binary, source code, web UI, OS scripts and download portal."
-    },
-    {
       "id": "linux-x86_64",
       "kind": "binary",
-      "badge": "LINUX X86_64",
+      "badge": "V21 BINARY",
       "label": "NAMICH Panel 21 — Linux x86_64",
       "file": "namich-v21.0.0-linux-x86_64.tar.gz",
-      "summaryTh": "ไบนารีสำเร็จรูปสำหรับ Linux x86_64 ใช้โดย install.sh และ sudo namich update",
-      "summaryEn": "Ready-made Linux x86_64 build used by install.sh and by sudo namich update."
+      "summaryTh": "ไบนารีสำเร็จรูปสำหรับ Linux x86_64 (ไม่มีซอร์สโค้ด) ใช้กับ install.sh, update.sh และ sudo namich update",
+      "summaryEn": "Compiled Linux x86_64 release binary (no source code) for install.sh, update.sh and sudo namich update."
     }
   ]
 }
