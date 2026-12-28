@@ -77,19 +77,24 @@ if [[ -n "$GITHUB_REPO" ]]; then
     "https://api.github.com/repos/${GITHUB_REPO}/releases/latest")" \
     || die "Failed to reach GitHub Releases API for ${GITHUB_REPO}"
 
-  GH_PARSED="$(python3 - "$GH_JSON" "$CURRENT_VER" <<'PYEOF'
+  GH_PARSED="$(python3 - "$GH_JSON" "$CURRENT_VER" "$ARCH" <<'PYEOF'
 import json, re, sys
 d = json.loads(sys.argv[1])
 cur = sys.argv[2].lstrip('vV').strip()
+arch = sys.argv[3].strip()
 tag = (d.get('tag_name') or '').lstrip('vV').strip()
 if not re.fullmatch(r'\d+\.\d+\.\d+(?:-[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)?', tag):
     raise SystemExit(f'Invalid GitHub release tag: {tag}')
 assets = d.get('assets') or []
-zip_asset = next((a for a in assets if re.fullmatch(r'namich-panel-v[A-Za-z0-9._-]+(?:-full)?\.zip', a.get('name') or '')), None)
-if not zip_asset:
-    raise SystemExit('No namich-panel-v*.zip asset found in latest GitHub release')
-fname = zip_asset['name']
-furl = zip_asset.get('browser_download_url') or ''
+bin_pat = re.compile(rf'^namich-v[A-Za-z0-9._-]+-linux-{re.escape(arch)}\.tar\.gz$')
+zip_pat = re.compile(r'^namich-panel-v[A-Za-z0-9._-]+(?:-full)?\.zip$')
+pkg_asset = next((a for a in assets if bin_pat.match(a.get('name') or '')), None)
+if not pkg_asset:
+    pkg_asset = next((a for a in assets if zip_pat.match(a.get('name') or '')), None)
+if not pkg_asset:
+    raise SystemExit(f'No namich-v*-linux-{arch}.tar.gz or namich-panel-v*.zip asset found in latest GitHub release')
+fname = pkg_asset['name']
+furl = pkg_asset.get('browser_download_url') or ''
 if not furl.startswith('https://'):
     raise SystemExit('Invalid asset URL')
 sha_asset = next((a for a in assets if a.get('name') in (fname + '.sha256', 'CHECKSUMS.sha256')), None)
@@ -125,7 +130,7 @@ else
   API_JSON="$(curl -fsSL --proto '=https' --connect-timeout 15 --max-time 30 --get \
     --data-urlencode "current=${CURRENT_VER}" \
     --data-urlencode "arch=${ARCH}" \
-    --data-urlencode "kind=zip" \
+    --data-urlencode "kind=auto" \
     "${ORIGIN_URL}/api/check-update")" \
     || die "Failed to reach ${ORIGIN_URL}/api/check-update"
 
